@@ -17,7 +17,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 LANGUAGES = {"en": "English", "te": "Telugu (తెలుగు)", "hi": "Hindi (हिन्दी)"}
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3pytho.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 
 # Official client setup, exactly as documented by Google.
 # (Skipped only when no real key is present, so the app can still start and use the fallback.)
