@@ -1,0 +1,8 @@
+[
+  {"name": "Bowenpally Market", "district": "Hyderabad", "lat": 17.4727, "lng": 78.4733, "distance_km": 28, "demand_factor": 1.00},
+  {"name": "Gaddiannaram Fruit Market", "district": "Hyderabad", "lat": 17.3616, "lng": 78.5560, "distance_km": 35, "demand_factor": 1.06},
+  {"name": "Karimnagar Mandi", "district": "Karimnagar", "lat": 18.4386, "lng": 79.1288, "distance_km": 160, "demand_factor": 1.04},
+  {"name": "Warangal Enumamula", "district": "Warangal", "lat": 17.9784, "lng": 79.5941, "distance_km": 150, "demand_factor": 1.12},
+  {"name": "Nizamabad Mandi", "district": "Nizamabad", "lat": 18.6725, "lng": 78.0941, "distance_km": 175, "demand_factor": 1.08},
+  {"name": "Vijayawada Market", "district": "Krishna", "lat": 16.5062, "lng": 80.6480, "distance_km": 270, "demand_factor": 1.20}
+]

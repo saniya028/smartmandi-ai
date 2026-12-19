@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartMandi AI - Sell Smart, Not Fast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Noto+Sans:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar no-print">
+  <a class="brand" href="#" data-go="home"><span class="logo" aria-hidden="true"></span>SmartMandi AI</a>
+  <label class="lang">Reply language
+    <select id="language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select>
+  </label>
+</header>
+
+<!-- HOME -->
+<main>
+<section id="home" class="view active">
+  <div class="hero">
+    <div>
+      <h1>Sell smart,<br>not fast.</h1>
+      <p class="lead">Tell us about your harvest. SmartMandi AI compares mandis, travel, storage and spoilage, and tells you where and when you earn the most.</p>
+      <button class="btn big" data-go="form">Start analysis</button>
+    </div>
+    <aside class="board" aria-label="Today's tomato prices">
+      <h2>Today's board <small>Tomato, Rs/kg</small></h2>
+      <ul id="board"><li class="muted">Loading prices...</li></ul>
+    </aside>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form" class="view">
+  <h2 class="title">Your harvest</h2>
+  <form id="farmForm" novalidate class="grid">
+    <label>Farmer name<input name="farmer_name" required placeholder="Ramesh Goud"><em class="err"></em></label>
+    <label>Crop name<input name="crop" required list="crops" placeholder="Tomato"><em class="err"></em></label>
+    <datalist id="crops"><option>Tomato<option>Onion<option>Potato<option>Chilli<option>Rice<option>Maize<option>Cotton<option>Turmeric<option>Groundnut<option>Wheat</datalist>
+    <label>Quantity (kg)<input name="quantity" type="number" min="1" required placeholder="2000"><em class="err"></em></label>
+    <label>Crop quality<select name="quality" required><option value="">Choose...</option><option value="A">A - Best</option><option value="B">B - Good</option><option value="C">C - Average</option></select><em class="err"></em></label>
+    <label>Location<input name="location" required placeholder="Medpalli, Telangana"><em class="err"></em></label>
+    <label>Harvest date<input name="harvest_date" type="date" required><em class="err"></em></label>
+    <label>Maximum storage days<input name="max_storage_days" type="number" min="0" max="30" required placeholder="2"><em class="err"></em></label>
+    <label>Transport cost (Rs, for 100 km)<input name="transport_cost" type="number" min="0" required placeholder="3000"><em class="err"></em></label>
+    <label>Storage cost (Rs, for full storage period)<input name="storage_cost" type="number" min="0" required placeholder="600"><em class="err"></em></label>
+    <label>Expected spoilage (%)<input name="spoilage_pct" type="number" min="0" max="100" step="0.1" required placeholder="6"><em class="err"></em></label>
+    <div class="actions full"><button class="btn big" type="submit">Find my best price</button><button type="button" class="btn ghost" id="demoFill">Fill demo data</button></div>
+  </form>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="view">
+  <div id="loader" class="loader" hidden><span class="spinner"></span>Gemini is comparing every mandi and day...</div>
+  <div id="output" hidden>
+    <div class="print-title">SmartMandi AI recommendation</div>
+    <div id="srcNote" class="note" hidden></div>
+    <div class="stats" id="stats"></div>
+
+    <article class="reco" id="reco"></article>
+
+    <div class="cols">
+      <article class="card"><h3>Why Gemini chose this</h3><p id="reasoning"></p><h4>Risks</h4><ul id="risks"></ul></article>
+      <article class="card"><h3>Negotiation tips</h3><ul id="tips"></ul><h4>Alternative option</h4><p id="alt"></p></article>
+    </div>
+
+    <article class="card"><h3>Compare all options</h3><div class="scroll"><table id="cmp"><thead><tr><th>Option</th><th>Net profit</th><th>Gemini's note</th></tr></thead><tbody></tbody></table></div></article>
+
+    <div class="charts">
+      <article class="card"><h3>Net profit by mandi and day</h3><div class="chartbox"><canvas id="cProfit"></canvas></div></article>
+      <article class="card"><h3>Where the money goes</h3><div class="chartbox"><canvas id="cSplit"></canvas></div></article>
+      <article class="card wide"><h3>Price forecast (Rs/kg)</h3><div class="chartbox"><canvas id="cPrice"></canvas></div></article>
+    </div>
+
+    <article class="card no-print chat">
+      <h3>Ask SmartMandi</h3>
+      <div class="chips">
+        <button>Should I sell today?</button><button>Which mandi is better?</button><button>Can I wait two days?</button>
+        <button>Is storage worth it?</button><button>Should I negotiate?</button><button>Which option gives maximum profit?</button>
+      </div>
+      <div id="chatLog" class="chatlog" aria-live="polite"></div>
+      <form id="chatForm"><input id="chatInput" placeholder="Type your question..." maxlength="500"><button class="btn">Ask</button></form>
+    </article>
+
+    <div class="actions no-print"><button class="btn" id="pdfBtn">Download as PDF</button><button class="btn ghost" data-go="form">New analysis</button></div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
